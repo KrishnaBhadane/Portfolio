@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Bodoni Moda", "Playfair Display", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #000000;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Dual-tone Blue-to-Gold glass pill border */
+.glass-pill-border {
+  position: relative;
+  background: rgba(8, 10, 14, 0.58);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-pill-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    95deg,
+    rgba(96, 178, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.22) 48%,
+    rgba(245, 176, 65, 0.78) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  transition: opacity 0.35s ease, filter 0.35s ease;
+}
+
+.glass-pill-border:hover::before {
+  background: linear-gradient(
+    95deg,
+    rgba(115, 198, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.42) 48%,
+    rgba(255, 196, 88, 0.95) 100%
+  );
+}
+
+/* Subtle metallic text treatment */
+.text-metallic {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #e2e5ea 38%,
+    #9ea5b0 72%,
+    #c9cfd8 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Sculpted horizon-cut chrome serif heading matching About Me / Tech Stack */
+.text-chrome-editorial {
+  background: linear-gradient(
+    180deg,
+    #f1f5f9 0%,
+    #9aa3b2 26%,
+    #4b5362 49%,
+    #e7dfd0 56%,
+    #cdc1ab 78%,
+    #fff7e8 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.85));
+}
+
+/* Large Glassmorphism Bento Panel with subtle blue-left & gold-right edge lighting */
+.glass-panel-bento {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(13, 17, 25, 0.82) 0%,
+    rgba(6, 8, 12, 0.88) 52%,
+    rgba(14, 11, 8, 0.82) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-panel-bento::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    125deg,
+    rgba(96, 178, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.14) 38%,
+    rgba(255, 255, 255, 0.08) 62%,
+    rgba(245, 176, 65, 0.58) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+/* Tech tile glass surface (no nested backdrop-filter inside bento panel) */
+.glass-tech-tile {
+  position: relative;
+  background: linear-gradient(
+    160deg,
+    rgba(18, 22, 31, 0.86) 0%,
+    rgba(8, 10, 14, 0.94) 100%
+  );
+}
+
+.glass-tech-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(96, 178, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(245, 176, 65, 0.34) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  transition: background 0.3s ease;
+}
+
+.glass-tech-tile:hover::before {
+  background: linear-gradient(
+    135deg,
+    rgba(125, 211, 252, 0.72) 0%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(251, 191, 36, 0.75) 100%
+  );
+}
+
+/* Liquid-glass editorial card with metallic silver + blue/gold opposite-edge border */
+.glass-editorial-card {
+  position: relative;
+  background: linear-gradient(
+    140deg,
+    rgba(12, 16, 26, 0.84) 0%,
+    rgba(5, 7, 11, 0.9) 50%,
+    rgba(18, 13, 8, 0.82) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-editorial-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    120deg,
+    rgba(56, 189, 248, 0.62) 0%,
+    rgba(226, 232, 240, 0.26) 44%,
+    rgba(255, 255, 255, 0.12) 58%,
+    rgba(251, 191, 36, 0.64) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: var(--card-border-opacity, 0.65);
+  transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+.glass-editorial-card:hover::before,
+.glass-editorial-card[data-active="true"]::before {
+  opacity: 1;
+}
+
+/* Custom scrollbar for dark cinema aesthetic */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
