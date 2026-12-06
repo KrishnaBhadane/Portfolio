@@ -1,9 +1,10 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
+import { useSectionScrollFade } from '../hooks/useScrollFade'
 import TechStackSection from './TechStackSection'
 
 export default function AboutSection({ onContact }) {
-  const prefersReducedMotion = useReducedMotion()
+  const { ref: sectionRef, headingStyle, contentStyle } = useSectionScrollFade()
 
   const handleContactClick = (e) => {
     e.preventDefault()
@@ -16,9 +17,9 @@ export default function AboutSection({ onContact }) {
 
   return (
     <section
-      id="about"
+      ref={sectionRef}
       aria-labelledby="about-heading"
-      className="relative overflow-hidden bg-black py-20 sm:py-28 lg:py-32"
+      className="relative overflow-hidden bg-black py-5 sm:py-28 lg:py-32"
     >
       {/* Background Orbital Light Trails & Ambient Glows (zero heavy blur filter layers) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 select-none">
@@ -87,10 +88,9 @@ export default function AboutSection({ onContact }) {
 
       {/* Main Content Container */}
       <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-10 lg:px-14">
-        {/* Subtle top hairline separating Hero from About & Tech Stack */}
         <div
           aria-hidden="true"
-          className="mb-14 h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent sm:mb-18"
+          className="mb-4 h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent sm:mb-18"
         />
 
         <div className="relative grid grid-cols-1 items-stretch gap-7 lg:grid-cols-2 lg:gap-9">
@@ -106,12 +106,9 @@ export default function AboutSection({ onContact }) {
             </div>
           </div>
 
-          {/* Left Glass Panel: About Me */}
+          {/* Left Glass Panel: About Me (leads smooth spring scroll fade-in/out) */}
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            style={headingStyle}
             className="glass-panel-bento relative flex h-full flex-col justify-between overflow-hidden rounded-[26px] p-7 shadow-[0_24px_80px_rgba(0,0,0,0.85)] sm:rounded-[30px] sm:p-10 lg:p-11"
           >
             {/* Soft blue-left and gold-bottom-right internal reflections */}
@@ -175,10 +172,10 @@ export default function AboutSection({ onContact }) {
               </h2>
 
               <p className="mt-7 max-w-[54ch] text-[15px] leading-[1.75] text-zinc-300/90 sm:mt-8 sm:text-[15.5px]">
-                I&apos;m Krushna Bhadane, a B.Tech Information Technology student passionate about
-                technology and software development. I enjoy learning new technologies, building
-                practical projects, and turning ideas into useful digital experiences. I&apos;m
-                continuously working on improving my development skills and growing as a developer.
+                I&apos;m Krushna Bhadane (Krishna Bhadane), a B.Tech Information Technology student at
+                R. C. Patel Institute of Technology (RCPIT), Shirpur. I build full-stack web
+                applications and backend APIs with React, Node.js, Express.js, and MongoDB while
+                exploring AI/ML workflows through projects like KreepyCode, Campuswap, and POLARIS.
               </p>
             </div>
 
@@ -191,7 +188,7 @@ export default function AboutSection({ onContact }) {
               <a
                 href="#contact"
                 onClick={handleContactClick}
-                className="glass-pill-border group inline-flex items-center gap-2.5 rounded-full px-6 py-2.5 text-sm font-medium text-white/95 shadow-[0_0_24px_rgba(56,189,248,0.14),0_0_24px_rgba(245,176,65,0.14)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_30px_rgba(56,189,248,0.24),0_0_30px_rgba(245,176,65,0.26)] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60"
+                className="glass-pill-border group inline-flex min-h-[48px] items-center gap-2.5 rounded-full px-6 py-2.5 text-sm font-medium text-white/95 shadow-[0_0_24px_rgba(56,189,248,0.14),0_0_24px_rgba(245,176,65,0.14)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_30px_rgba(56,189,248,0.24),0_0_30px_rgba(245,176,65,0.26)] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60"
               >
                 <span>Let&apos;s Talk</span>
                 <ArrowRight
@@ -202,8 +199,8 @@ export default function AboutSection({ onContact }) {
             </div>
           </motion.div>
 
-          {/* Right Glass Panel: Tech Stack */}
-          <TechStackSection />
+          {/* Right Glass Panel: Tech Stack (trails gently with spring latency) */}
+          <TechStackSection scrollStyle={contentStyle} />
         </div>
       </div>
     </section>

@@ -38,47 +38,55 @@ function SocialIconButton({ item }) {
         transition={{ duration: 0.2, ease: 'easeOut' }}
         onFocus={() => setHovered(true)}
         onBlur={() => setHovered(false)}
-        className="group relative flex h-7 w-7 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.04] text-zinc-200 transition-colors duration-300 hover:border-white/35 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70 sm:h-9 sm:w-9 md:h-10 md:w-10 lg:h-10.5 lg:w-10.5"
+        className="group relative flex h-12 w-12 items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70"
       >
-        {/* Subtle platform ambient glow on hover */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-1 rounded-full opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-100"
-          style={{ background: item.hoverGlow }}
-        />
+        <span className="relative flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.12] bg-white/[0.04] text-zinc-200 transition-colors duration-300 group-hover:border-white/35 group-hover:text-white sm:h-9.5 sm:w-9.5 lg:h-10 lg:w-10">
+          {/* Subtle platform ambient glow on hover */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-1 rounded-full opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-100"
+            style={{ background: item.hoverGlow }}
+          />
 
-        <svg
-          viewBox={item.viewBox}
-          className="relative z-10 h-3 w-3 fill-current sm:h-4 sm:w-4 lg:h-[17px] lg:w-[17px]"
-          aria-hidden="true"
-        >
-          <path d={item.path} />
-        </svg>
+          <svg
+            viewBox={item.viewBox}
+            className="relative z-10 h-3.5 w-3.5 fill-current sm:h-4 sm:w-4 lg:h-[17px] lg:w-[17px]"
+            aria-hidden="true"
+          >
+            <path d={item.path} />
+          </svg>
+        </span>
       </motion.a>
     </div>
   )
 }
 
-export default function SocialSidebar() {
+export default function SocialSidebar({ ready = true }) {
   const prefersReducedMotion = useReducedMotion()
 
   return (
     <motion.aside
       aria-label="Social Links"
-      initial={prefersReducedMotion ? false : { opacity: 0, x: 16 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+      initial={prefersReducedMotion ? false : { opacity: 0, x: 12 }}
+      animate={ready || prefersReducedMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: 12 }}
+      transition={{ duration: 0.6, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
       className="fixed right-1.5 top-1/2 z-40 -translate-y-1/2 sm:right-3.5 lg:right-5 xl:right-7"
     >
-      <div className="glass-pill-border relative flex flex-col items-center gap-1.5 rounded-full p-1 shadow-[0_18px_55px_rgba(0,0,0,0.85),0_0_24px_rgba(56,189,248,0.1),0_0_24px_rgba(245,176,65,0.1)] sm:gap-2.5 sm:p-2 md:gap-3">
-        {/* Top-left blue / bottom-right gold subtle rim reflection */}
+      <div className="glass-pill-border relative flex flex-col items-center gap-0.5 rounded-full p-0.5 shadow-[0_14px_40px_rgba(0,0,0,0.85)] sm:gap-1 sm:p-1">
+        {/* Top-left blue / bottom-right gold subtle rim reflection (blur-free radial gradients) */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -top-2 -left-2 h-9 w-9 rounded-full bg-sky-400/18 blur-xl"
+          className="pointer-events-none absolute -top-3 -left-3 h-12 w-12 rounded-full"
+          style={{
+            background: 'radial-gradient(circle, rgba(56,189,248,0.22) 0%, rgba(0,0,0,0) 72%)',
+          }}
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute -right-2 -bottom-2 h-9 w-9 rounded-full bg-amber-400/18 blur-xl"
+          className="pointer-events-none absolute -right-3 -bottom-3 h-12 w-12 rounded-full"
+          style={{
+            background: 'radial-gradient(circle, rgba(251,191,36,0.22) 0%, rgba(0,0,0,0) 72%)',
+          }}
         />
 
         {SOCIAL_LINKS.map((item) => (

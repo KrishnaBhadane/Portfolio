@@ -227,8 +227,12 @@ const CC_CSS = `
   font-weight: 600;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 9px 16px;
+  min-width: 48px;
+  min-height: 48px;
+  height: 48px;
+  padding: 0 18px;
   border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   background: rgba(12, 16, 24, 0.85);
@@ -339,7 +343,7 @@ const CC_CSS = `
 }
 `
 
-export default function CollapsingCards({ items = [], onViewItem }) {
+export default function CollapsingCards({ items = [], onViewItem, shouldLoadImages = true }) {
   const [activeId, setActiveId] = useState(() => items[0]?.id ?? null)
 
   return (
@@ -370,12 +374,24 @@ export default function CollapsingCards({ items = [], onViewItem }) {
 
               {/* Atmospheric Dark Glass & Project Hero Artwork Layer */}
               <div
-                aria-hidden="true"
                 className="cc-visual"
                 style={{ background: item.backdrop }}
               >
-                {item.image ? (
-                  <img src={item.image} alt="" loading="lazy" decoding="async" />
+                {item.image && shouldLoadImages ? (
+                  <picture className="block h-full w-full">
+                    {item.imageAvif ? (
+                      <source srcSet={item.imageAvif} type="image/avif" />
+                    ) : null}
+                    <img
+                      src={item.image}
+                      alt={item.imageAlt || `${item.title} preview`}
+                      width={item.imageWidth || 960}
+                      height={item.imageHeight || 540}
+                      loading="lazy"
+                      fetchPriority="low"
+                      decoding="async"
+                    />
+                  </picture>
                 ) : (
                   <svg
                     viewBox="0 0 600 480"
@@ -431,6 +447,7 @@ export default function CollapsingCards({ items = [], onViewItem }) {
 
                   <button
                     type="button"
+                    aria-label={`View ${item.title} case study`}
                     className="cc-cta"
                     onClick={(e) => {
                       e.stopPropagation()

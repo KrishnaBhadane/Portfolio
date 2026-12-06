@@ -211,6 +211,22 @@
   opacity: 1;
 }
 
+/* Lighter glass backdrop blur & shadows on mobile GPUs for smooth 60fps scrolling */
+@media (max-width: 767px) {
+  .glass-pill-border {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .glass-panel-bento,
+  .glass-editorial-card {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .text-chrome-editorial {
+    filter: none;
+  }
+}
+
 /* Custom scrollbar for dark cinema aesthetic */
 ::-webkit-scrollbar {
   width: 6px;

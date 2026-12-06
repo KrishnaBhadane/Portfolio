@@ -1,0 +1,49 @@
+# Krushna Bhadane (Krishna Bhadane)
+
+> Official portfolio of Krushna Bhadane (also spelled Krishna Bhadane), a Bachelor of Technology (B.Tech) Information Technology student at R. C. Patel Institute of Technology (RCPIT), Shirpur, Maharashtra, India (expected graduation 2029), Software Engineer, Full Stack Developer, Backend Developer, and aspiring AI/ML Developer.
+
+## Identity & Contact
+
+- **Primary Name**: Krushna Bhadane
+- **Alternate Spelling**: Krishna Bhadane
+- **Location**: Shirpur, Maharashtra, India (open to opportunities across India and globally)
+- **Website**: https://krushnabhadane.vercel.app/
+- **GitHub**: https://github.com/KrishnaBhadane
+- **LinkedIn**: https://www.linkedin.com/in/krushna-bhadane-015963386/
+- **Instagram**: https://www.instagram.com/krishnabhadane24/?hl=en
+- **Email**: krishnabhadane0@gmail.com
+
+## Education
+
+- **Bachelor of Technology (B.Tech) in Information Technology** — R. C. Patel Institute of Technology (RCPIT), Shirpur, Maharashtra, India (Expected graduation: 2029; Second Year ongoing; First Year CGPA: 7.50)
+- **12th Standard (HSC)** — New English School, Sakri (73.50%)
+- **10th Standard (SSC)** — New English School, Sakri (90.20%)
+
+## Featured Projects
+
+### KreepyCode
+- **Live Site**: https://kreepycode.vercel.app/
+- **GitHub**: https://github.com/KrishnaBhadane/CRAZYCODE
+- **Type**: Personal / Freelance Studio Web Project
+- **Overview**: Independent web design and development studio web application crafted for startups, creators, and small businesses needing custom responsive websites and interactive frontends.
+- **Verified Stack**: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Motion
+
+### Campuswap (CampusSwap)
+- **Live Site**: https://campuswap-pi.vercel.app/
+- **GitHub**: https://github.com/KrishnaBhadane/Campuswap
+- **Type**: Full Stack Academic & Student Marketplace Project
+- **Overview**: Campus-isolated marketplace where verified college students buy and sell textbooks, study notes, calculators, electronics, and hostel essentials within their own campus. Includes Email OTP verification, college ID moderation, seller reporting, image compression, and one-tap WhatsApp handoff.
+- **Verified Stack**: HTML5, CSS3, JavaScript, Node.js, Express.js, MongoDB (Mongoose), Argon2, JWT HttpOnly cookies, Multer, Sharp, Cloudinary, Nodemailer, Helmet
+
+### POLARIS (SIH 2026 — Team MindOrbit)
+- **Live Site**: https://polaris-ten-dusky.vercel.app/
+- **GitHub**: https://github.com/KrishnaBhadane/Polaris
+- **Type**: Team / Hackathon Project (Smart India Hackathon 2026 participant project by Team MindOrbit)
+- **Overview**: Integrated Polar Science Outreach and Knowledge Repository improving access to Antarctica, Arctic, and Himalaya polar research resources, bilingual English/Hindi exploration, and Ask Maya (AI-assisted polar knowledge interaction).
+- **Verified Stack**: React 19, Vite, TypeScript, Tailwind CSS v4, Express.js, MongoDB (Mongoose), Google Gemini AI (`@google/genai`), Cloudinary, i18next
+
+## Technology & Skill Inventory
+
+- **Hands-on experience**: HTML5, CSS3, JavaScript, TypeScript, React.js, Next.js, Tailwind CSS, Vite, Responsive Web Design, Node.js, Express.js, REST APIs, Authentication (JWT, Argon2, Email OTP), MongoDB, Cloudinary, Git, GitHub, AI-assisted development workflows, API Integration
+- **Working knowledge**: C, C++, Java, SQL, MySQL, Data Structures and Algorithms, Object-Oriented Programming, Database Management Systems, Software Engineering
+- **Currently learning**: Operating Systems, Supabase, AI/ML Development

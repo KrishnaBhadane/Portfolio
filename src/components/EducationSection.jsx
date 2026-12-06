@@ -9,6 +9,7 @@ import {
 } from 'framer-motion'
 import { Award, BookOpen, Code2, GraduationCap, School } from 'lucide-react'
 import { educationTimeline } from '../data/educationTimeline'
+import { useSectionScrollFade } from '../hooks/useScrollFade'
 import EducationCard from './EducationCard'
 
 const MILESTONE_ICONS = {
@@ -235,6 +236,9 @@ function MilestoneRow({ item, index, node }) {
 export default function EducationSection() {
   const prefersReducedMotion = useReducedMotion()
   const timelineRef = useRef(null)
+  const { ref: headingRef, headingStyle } = useSectionScrollFade({
+    offset: ['start 96%', 'end 6%'],
+  })
 
   const { d, totalHeight, nodes } = useMemo(
     () => buildSnakePath(educationTimeline.length),
@@ -259,9 +263,8 @@ export default function EducationSection() {
 
   return (
     <section
-      id="education"
       aria-labelledby="education-heading"
-      className="relative overflow-hidden bg-black py-16 sm:py-22 lg:py-26"
+      className="relative overflow-hidden bg-black py-5 sm:py-22 lg:py-26"
     >
       {/* Faint Left Blue & Right Golden/Yellow Ambient Lightings across empty outer spaces */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 select-none">
@@ -316,16 +319,14 @@ export default function EducationSection() {
       <div className="relative z-10 mx-auto max-w-[1320px] pl-4 pr-12 sm:px-10 md:pr-20 lg:px-14 lg:pr-20">
         <div
           aria-hidden="true"
-          className="mb-10 h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent sm:mb-12"
+          className="mb-4 h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent sm:mb-12"
         />
 
-        {/* Section Heading & Editorial Context */}
+        {/* Section Heading (smooth scroll fade-in/out matching timeline cadence) */}
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-10 flex flex-col items-start lg:mb-14 lg:items-center lg:text-center"
+          ref={headingRef}
+          style={headingStyle}
+          className="mb-5 flex flex-col items-start sm:mb-10 lg:mb-14 lg:items-center lg:text-center"
         >
           <h2
             id="education-heading"

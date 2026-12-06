@@ -1,16 +1,11 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { TECH_STACK } from '../data/techStack'
 import TechIconCard from './TechIconCard'
 
-export default function TechStackSection() {
-  const prefersReducedMotion = useReducedMotion()
-
+export default function TechStackSection({ scrollStyle }) {
   return (
     <motion.div
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+      style={scrollStyle}
       className="glass-panel-bento relative flex h-full flex-col justify-between overflow-hidden rounded-[26px] p-7 shadow-[0_24px_80px_rgba(0,0,0,0.85)] sm:rounded-[30px] sm:p-10 lg:p-11"
     >
       {/* Soft edge illumination inside Tech Stack card */}
@@ -73,8 +68,8 @@ export default function TechStackSection() {
         aria-labelledby="tech-stack-heading"
         className="relative z-10 mt-8 grid grid-cols-2 gap-3 min-[380px]:grid-cols-3 sm:mt-10 sm:grid-cols-5 sm:gap-3.5 lg:grid-cols-4 xl:grid-cols-5"
       >
-        {TECH_STACK.map((tech, index) => (
-          <TechIconCard key={tech.id} tech={tech} index={index} />
+        {TECH_STACK.map((tech) => (
+          <TechIconCard key={tech.id} tech={tech} />
         ))}
       </div>
     </motion.div>

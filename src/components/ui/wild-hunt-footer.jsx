@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
+import { motion } from 'framer-motion'
 import { CONTACT_EMAIL, WHATSAPP_URL } from '../../data/socialLinks'
+import { useSectionScrollFade } from '../../hooks/useScrollFade'
 
 const DEFAULT_COLUMNS = [
   {
@@ -220,21 +222,21 @@ const WHF_CSS = `
 }
 .whf-root, .whf-root * { box-sizing: border-box; }
 .whf-top-border {
-  position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 88%; height: 4px; z-index: 7; pointer-events: none;
-  filter: blur(5px); opacity: 0.8;
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 88%; height: 2px; z-index: 7; pointer-events: none;
+  opacity: 0.85;
   background: linear-gradient(
     90deg,
     rgba(0, 0, 0, 0) 0%,
     rgba(56, 189, 248, 0.25) 26%,
-    rgba(125, 211, 252, 0.55) 50%,
+    rgba(125, 211, 252, 0.6) 50%,
     rgba(56, 189, 248, 0.25) 74%,
     rgba(0, 0, 0, 0) 100%
   );
 }
 .whf-top-glow {
-  position: absolute; top: -18px; left: 50%; transform: translateX(-50%); width: 86%; height: 110px;
-  z-index: 1; pointer-events: none; filter: blur(26px);
-  background: radial-gradient(ellipse 68% 100% at 50% 0%, rgba(56, 189, 248, 0.18) 0%, rgba(37, 99, 235, 0.06) 55%, rgba(0, 0, 0, 0) 100%);
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 86%; height: 120px;
+  z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse 68% 90% at 50% 0%, rgba(56, 189, 248, 0.16) 0%, rgba(37, 99, 235, 0.05) 48%, rgba(0, 0, 0, 0) 80%);
 }
 .whf-picture {
   position: absolute; left: 0; top: 0; width: 100%; overflow: hidden; z-index: 0; pointer-events: none;
@@ -260,14 +262,15 @@ const WHF_CSS = `
   font-size: 10.5px; line-height: 1.65; letter-spacing: .15em; text-transform: uppercase;
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; column-gap: 24px; row-gap: 0; align-items: start;
 }
-.whf-col h3 { margin: 0 0 .45em; font-size: 10px; font-weight: 600; letter-spacing: .22em; color: rgba(147, 197, 253, 0.75); }
+.whf-col h2, .whf-col h3 { margin: 0 0 .45em; font-size: 10px; font-weight: 600; letter-spacing: .22em; color: rgba(147, 197, 253, 0.75); }
 .whf-col ul { list-style: none; margin: 0; padding: 0; }
-.whf-col li + li { margin-top: 3px; }
+.whf-col li + li { margin-top: 0; }
 .whf-col a, .whf-up {
-  color: #ffffff; text-decoration: none; opacity: .85; background: none; border: 0; padding: 0; cursor: pointer;
+  display: inline-flex; align-items: center; min-width: 48px; min-height: 48px; padding: 0 2px;
+  color: #ffffff; text-decoration: none; opacity: .85; background: none; border: 0; cursor: pointer;
   font: inherit; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
   background-image: linear-gradient(90deg, #7dd3fc, #fbbf24); background-size: 0% 1px;
-  background-repeat: no-repeat; background-position: 0 100%; transition: opacity .25s ease, background-size .35s var(--whf-ease);
+  background-repeat: no-repeat; background-position: 0 calc(100% - 12px); transition: opacity .25s ease, background-size .35s var(--whf-ease);
 }
 .whf-col a.whf-raw { text-transform: none; letter-spacing: .04em; }
 .whf-col a:hover, .whf-up:hover { opacity: 1; background-size: 100% 1px; }
@@ -293,7 +296,7 @@ const WHF_CSS = `
   .whf-legal { margin-top: 10px; }
 }
 @media (max-width: 719px) {
-  .whf-root { height: 480px; }
+  .whf-root { height: 780px; }
 }
 .whf-mobile-sub {
   position: absolute; left: 0; right: 0; z-index: 5; pointer-events: none;
@@ -326,6 +329,10 @@ export default function WildHuntFooter({
   onNavigate,
 }) {
   const colors = { background: '#000000', ink: '#ffffff' }
+  const { ref: scrollRef, contentStyle } = useSectionScrollFade({
+    bottomAnchored: true,
+    offset: ['start 99%', 'start 66%'],
+  })
   const rootRef = useRef(null)
   const pictureRef = useRef(null)
   const ditherRef = useRef(null)
@@ -357,6 +364,7 @@ export default function WildHuntFooter({
     if (!dctx || !wctx || !gctx) return
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const finePointer = window.matchMedia('(pointer: fine) and (hover: hover)').matches
     const paths = Array.from(swash.querySelectorAll('path'))
 
     let w = 0
@@ -409,9 +417,14 @@ export default function WildHuntFooter({
       return fallback[ch]
     }
 
+    let boxLeft = 0
+    let boxTop = 0
+
     const layout = () => {
       const o = opts.current
       const rect = root.getBoundingClientRect()
+      boxLeft = rect.left
+      boxTop = rect.top
       w = Math.max(1, Math.round(rect.width))
       h = Math.max(1, Math.round(rect.height))
       dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -485,11 +498,11 @@ export default function WildHuntFooter({
       const d = whfSwash(bw, bh, Math.min(bw * 0.14, 110, Math.max(20, box.x - pad - 8)))
       for (const p of paths) p.setAttribute('d', d)
 
-      gcv.width = Math.round(w * dpr)
-      gcv.height = Math.round(h * dpr)
-      gctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      gctx.clearRect(0, 0, w, h)
-      if (o.grain > 0) {
+      gcv.width = narrow ? 1 : Math.round(w)
+      gcv.height = narrow ? 1 : Math.round(h)
+      gctx.setTransform(1, 0, 0, 1, 0, 0)
+      gctx.clearRect(0, 0, gcv.width, gcv.height)
+      if (o.grain > 0 && !narrow) {
         const tile = document.createElement('canvas')
         tile.width = 160
         tile.height = 160
@@ -594,16 +607,23 @@ export default function WildHuntFooter({
       }
     }
 
+    let ditherDirty = true
+
     const draw = (now) => {
-      const target = inside && opts.current.interactive ? 1 : 0
+      const canInteract = inside && opts.current.interactive && finePointer && !reduced
+      const target = canInteract ? 1 : 0
       const dt = Math.min(0.05, (now - heatAt) / 1000)
       heatAt = now
       heat += (target - heat) * Math.min(1, dt * (target ? 9 : 6))
       if (Math.abs(target - heat) < 0.01) heat = target
 
-      drawDither()
-      drawWord(now)
-      awake = heat > 0 || (inside && !reduced)
+      const isHot = heat > 0.001
+      if (ditherDirty || isHot) {
+        drawDither()
+        drawWord(now)
+        ditherDirty = isHot
+      }
+      awake = isHot || canInteract
     }
 
     const loop = () => {
@@ -618,12 +638,19 @@ export default function WildHuntFooter({
       if (!raf && visible && alive) raf = requestAnimationFrame(loop)
     }
 
-    const onMove = (e) => {
-      if (!opts.current.interactive) return
+    const onEnter = () => {
+      if (!opts.current.interactive || !finePointer || reduced) return
       const b = root.getBoundingClientRect()
-      px = e.clientX - b.left
-      py = e.clientY - b.top
+      boxLeft = b.left
+      boxTop = b.top
+    }
+
+    const onMove = (e) => {
+      if (!opts.current.interactive || !finePointer || reduced) return
+      px = e.clientX - boxLeft
+      py = e.clientY - boxTop
       inside = true
+      ditherDirty = true
       wake()
     }
 
@@ -637,11 +664,13 @@ export default function WildHuntFooter({
     draw(now0())
     wake()
 
+    root.addEventListener('pointerenter', onEnter)
     root.addEventListener('pointermove', onMove)
     root.addEventListener('pointerleave', onLeave)
 
     const ro = new ResizeObserver(() => {
       layout()
+      ditherDirty = true
       wake()
     })
     ro.observe(root)
@@ -669,6 +698,7 @@ export default function WildHuntFooter({
       cancelAnimationFrame(raf)
       ro.disconnect()
       io.disconnect()
+      root.removeEventListener('pointerenter', onEnter)
       root.removeEventListener('pointermove', onMove)
       root.removeEventListener('pointerleave', onLeave)
     }
@@ -697,7 +727,10 @@ export default function WildHuntFooter({
 
   return (
     <footer
-      ref={rootRef}
+      ref={(node) => {
+        rootRef.current = node
+        scrollRef.current = node
+      }}
       className={'whf-root ' + className}
       style={{
         '--whf-height': height,
@@ -712,72 +745,78 @@ export default function WildHuntFooter({
       <div className="whf-top-border" aria-hidden="true" />
       <div className="whf-top-glow" aria-hidden="true" />
 
-      {/* Pure black atmospheric top band with subtle blue-left & gold-right glow + Bayer dither */}
-      <div className="whf-picture" ref={pictureRef} aria-hidden="true">
-        <div className="whf-atmosphere" />
-        <canvas className="whf-dither" ref={ditherRef} />
-      </div>
+      <motion.div style={contentStyle} className="relative h-full w-full">
+        {/* Pure black atmospheric top band with subtle blue-left & gold-right glow + Bayer dither */}
+        <div className="whf-picture" ref={pictureRef} aria-hidden="true">
+          <div className="whf-atmosphere" />
+          <canvas className="whf-dither" ref={ditherRef} />
+        </div>
 
-      <canvas className="whf-grain" ref={grainRef} aria-hidden="true" />
+        <canvas className="whf-grain" ref={grainRef} aria-hidden="true" />
 
-      {/* Pixel-cell bold white wordmark (with hover pixel scatter) */}
-      <canvas className="whf-word" ref={wordRef} aria-hidden="true" />
+        {/* Pixel-cell bold white wordmark (with hover pixel scatter) */}
+        <canvas className="whf-word" ref={wordRef} aria-hidden="true" />
 
-      {/* Calligraphic blue-to-gold swash carving across wordmark */}
-      <svg className="whf-swash" ref={swashRef} aria-hidden="true">
-        <defs>
-          <linearGradient id="whfSwashGrad" x1="0%" y1="50%" x2="100%" y2="50%">
-            <stop offset="0%" stopColor="#7dd3fc" />
-            <stop offset="48%" stopColor="#ffffff" />
-            <stop offset="100%" stopColor="#fbbf24" />
-          </linearGradient>
-        </defs>
-        <path className="whf-cut" />
-        <path className="whf-pen" transform="translate(1.6 -1.6)" />
-        <path className="whf-pen" transform="translate(0.8 -0.8)" />
-        <path className="whf-pen" />
-      </svg>
+        {/* Calligraphic blue-to-gold swash carving across wordmark */}
+        <svg className="whf-swash" ref={swashRef} aria-hidden="true">
+          <defs>
+            <linearGradient id="whfSwashGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stopColor="#7dd3fc" />
+              <stop offset="48%" stopColor="#ffffff" />
+              <stop offset="100%" stopColor="#fbbf24" />
+            </linearGradient>
+          </defs>
+          <path className="whf-cut" />
+          <path className="whf-pen" transform="translate(1.6 -1.6)" />
+          <path className="whf-pen" transform="translate(0.8 -0.8)" />
+          <path className="whf-pen" />
+        </svg>
 
-      <span className="whf-sr">{wordmark}</span>
+        <span className="whf-sr">{wordmark}</span>
 
-      <div ref={subRef} className="whf-mobile-sub" aria-hidden="true">
-        <span className="h-[1px] w-4 bg-gradient-to-r from-transparent to-sky-300/60" />
-        <span>Bhadane</span>
-        <span className="h-[1px] w-4 bg-gradient-to-l from-transparent to-amber-300/60" />
-      </div>
+        <div ref={subRef} className="whf-mobile-sub" aria-hidden="true">
+          <span className="h-[1px] w-4 bg-gradient-to-r from-transparent to-sky-300/60" />
+          <span>Bhadane</span>
+          <span className="h-[1px] w-4 bg-gradient-to-l from-transparent to-amber-300/60" />
+        </div>
 
-      <div className="whf-foot" ref={footRef}>
-        {columns.map((col) => (
-          <nav className="whf-col" key={col.title} aria-label={col.title}>
-            <h3>{col.title}</h3>
-            <ul>
-              {col.links.map((l) => {
-                const isExternal = l.href?.startsWith('http')
-                return (
-                  <li key={l.label}>
-                    <a
-                      href={l.href || '#'}
-                      className={l.rawCase ? 'whf-raw' : undefined}
-                      target={isExternal ? '_blank' : undefined}
-                      rel={isExternal ? 'noreferrer noopener' : undefined}
-                      onClick={(e) => handleLinkClick(e, l.href)}
-                    >
-                      {l.label}
-                    </a>
-                  </li>
-                )
-              })}
-            </ul>
-          </nav>
-        ))}
+        <div className="whf-foot" ref={footRef}>
+          {columns.map((col) => (
+            <nav className="whf-col" key={col.title} aria-label={col.title}>
+              <h2>{col.title}</h2>
+              <ul>
+                {col.links.map((l) => {
+                  const isExternal = l.href?.startsWith('http')
+                  return (
+                    <li key={l.label}>
+                      <a
+                        href={l.href || '#'}
+                        className={l.rawCase ? 'whf-raw' : undefined}
+                        target={isExternal ? '_blank' : undefined}
+                        rel={isExternal ? 'noreferrer noopener' : undefined}
+                        onClick={(e) => handleLinkClick(e, l.href)}
+                      >
+                        {l.label}
+                      </a>
+                    </li>
+                  )
+                })}
+              </ul>
+            </nav>
+          ))}
 
-        {backToTop ? (
-          <button type="button" className="whf-up" onClick={toTop}>
-            Back to top
-          </button>
-        ) : (
-          <span />
-        )}
+          {backToTop ? (
+            <button
+              type="button"
+              className="whf-up"
+              aria-label="Back to top"
+              onClick={toTop}
+            >
+              Back to top
+            </button>
+          ) : (
+            <span />
+          )}
 
         <div className="whf-legal">
           <div className="whf-sig">
@@ -807,6 +846,7 @@ export default function WildHuntFooter({
           </div>
         </div>
       </div>
+      </motion.div>
     </footer>
   )
 }

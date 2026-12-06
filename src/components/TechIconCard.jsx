@@ -1,18 +1,10 @@
 import { motion, useReducedMotion } from 'framer-motion'
 
-export default function TechIconCard({ tech, index }) {
+export default function TechIconCard({ tech }) {
   const prefersReducedMotion = useReducedMotion()
 
   return (
     <motion.div
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{
-        duration: 0.45,
-        delay: prefersReducedMotion ? 0 : index * 0.04,
-        ease: [0.22, 1, 0.36, 1],
-      }}
       whileHover={prefersReducedMotion ? undefined : { y: -3 }}
       className="glass-tech-tile group relative flex flex-col items-center justify-center gap-2.5 overflow-hidden rounded-2xl px-2.5 py-4 transition-shadow duration-300 hover:shadow-[0_10px_28px_rgba(0,0,0,0.65)] sm:py-4.5"
     >

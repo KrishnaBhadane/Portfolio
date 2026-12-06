@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { id: 'contact', label: 'Contact' },
 ]
 
-export default function Navbar({ activeSection, onNavigate }) {
+export default function Navbar({ activeSection, onNavigate, ready = true }) {
   const prefersReducedMotion = useReducedMotion()
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -36,10 +36,10 @@ export default function Navbar({ activeSection, onNavigate }) {
 
   return (
     <motion.header
-      initial={prefersReducedMotion ? false : { opacity: 0, y: -14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+      initial={prefersReducedMotion ? false : { opacity: 0, y: -10 }}
+      animate={ready || prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -10 }}
+      transition={{ duration: 0.55, delay: 0, ease: [0.22, 1, 0.36, 1] }}
+      className={`fixed inset-x-0 top-0 z-50 transition-[padding] duration-400 ${
         scrolled ? 'py-3.5 sm:py-4' : 'py-5 sm:py-7'
       }`}
     >
@@ -52,7 +52,7 @@ export default function Navbar({ activeSection, onNavigate }) {
             handleLinkClick('home')
           }}
           aria-label="Krushna Bhadane — Home"
-          className="glass-pill-border group relative inline-flex items-center rounded-full px-5 py-2 shadow-[0_10px_35px_rgba(0,0,0,0.75),0_0_20px_rgba(56,189,248,0.08),0_0_20px_rgba(245,176,65,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_35px_rgba(0,0,0,0.8),0_0_26px_rgba(56,189,248,0.18),0_0_26px_rgba(245,176,65,0.18)] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60 sm:px-6 sm:py-2.5"
+          className="glass-pill-border group relative inline-flex min-h-[48px] items-center rounded-full px-5 py-2 shadow-[0_10px_35px_rgba(0,0,0,0.75),0_0_20px_rgba(56,189,248,0.08),0_0_20px_rgba(245,176,65,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_35px_rgba(0,0,0,0.8),0_0_26px_rgba(56,189,248,0.18),0_0_26px_rgba(245,176,65,0.18)] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60 sm:px-6 sm:py-2.5"
         >
           <span className="font-serif text-lg font-semibold italic tracking-[0.06em] text-metallic sm:text-[21px]">
             Krushna
@@ -74,7 +74,7 @@ export default function Navbar({ activeSection, onNavigate }) {
                   e.preventDefault()
                   handleLinkClick(item.id)
                 }}
-                className={`relative rounded-full px-5 py-1.5 text-[13.5px] font-medium tracking-wide transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/60 ${
+                className={`relative inline-flex min-h-[48px] items-center rounded-full px-5 py-2 text-[13.5px] font-medium tracking-wide transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300/60 ${
                   isActive ? 'text-white' : 'text-zinc-300/75 hover:text-white'
                 }`}
               >
@@ -103,7 +103,7 @@ export default function Navbar({ activeSection, onNavigate }) {
               e.preventDefault()
               handleLinkClick('contact')
             }}
-            className="glass-pill-border group hidden sm:inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[13.5px] font-medium text-white/95 shadow-[0_0_24px_rgba(56,189,248,0.12),0_0_24px_rgba(245,176,65,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_28px_rgba(56,189,248,0.22),0_0_28px_rgba(245,176,65,0.24)] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60"
+            className="glass-pill-border group hidden sm:inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 py-2.5 text-[13.5px] font-medium text-white/95 shadow-[0_0_24px_rgba(56,189,248,0.12),0_0_24px_rgba(245,176,65,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_28px_rgba(56,189,248,0.22),0_0_28px_rgba(245,176,65,0.24)] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60"
           >
             <span>Let&apos;s Talk</span>
             <ArrowRight
@@ -117,7 +117,7 @@ export default function Navbar({ activeSection, onNavigate }) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="glass-pill-border inline-flex h-10 w-10 items-center justify-center rounded-full text-white md:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60"
+            className="glass-pill-border inline-flex h-12 w-12 items-center justify-center rounded-full text-white md:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60"
           >
             {mobileOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
           </button>
@@ -145,7 +145,7 @@ export default function Navbar({ activeSection, onNavigate }) {
                       e.preventDefault()
                       handleLinkClick(item.id)
                     }}
-                    className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
+                    className={`flex min-h-[48px] items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
                       isActive
                         ? 'bg-white/[0.08] text-white border border-white/10'
                         : 'text-zinc-300/80 hover:bg-white/[0.04] hover:text-white'
@@ -164,7 +164,7 @@ export default function Navbar({ activeSection, onNavigate }) {
                   e.preventDefault()
                   handleLinkClick('contact')
                 }}
-                className="glass-pill-border mt-2 flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium text-white sm:hidden"
+                className="glass-pill-border mt-2 flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium text-white sm:hidden"
               >
                 <span>Let&apos;s Talk</span>
                 <ArrowRight className="h-4 w-4 text-amber-200" />

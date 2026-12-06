@@ -1,7 +1,8 @@
 import { motion, useReducedMotion, useTransform } from 'framer-motion'
-import portraitImg from '../assets/portrait.png'
+import portraitAvif from '../assets/portrait.avif'
+import portraitWebp from '../assets/portrait.webp'
 
-export default function Portrait({ pointerX, pointerY }) {
+export default function Portrait({ pointerX, pointerY, ready = true }) {
   const prefersReducedMotion = useReducedMotion()
 
   const shiftX = useTransform(pointerX, [-1, 1], [7, -7])
@@ -9,29 +10,45 @@ export default function Portrait({ pointerX, pointerY }) {
 
   return (
     <motion.div
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.95, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+      animate={ready || prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+      transition={{ duration: 0.75, delay: 0.56, ease: [0.22, 1, 0.36, 1] }}
       style={prefersReducedMotion ? undefined : { x: shiftX, y: shiftY }}
       className="pointer-events-none absolute bottom-0 left-1/2 z-20 flex -translate-x-1/2 items-end justify-center select-none"
     >
       <div className="relative flex items-end justify-center">
-        {/* Subtle dual-tone rim aura hugging the portrait silhouette */}
+        {/* Blur-free dual-tone rim aura hugging the portrait silhouette */}
         <div
           aria-hidden="true"
-          className="absolute bottom-[10%] left-[8%] h-[68%] w-[45%] rounded-full bg-sky-500/18 blur-[64px]"
+          className="pointer-events-none absolute bottom-[8%] left-[2%] h-[76%] w-[56%] rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(56, 189, 248, 0.2) 0%, rgba(56, 189, 248, 0.05) 45%, rgba(0, 0, 0, 0) 72%)',
+          }}
         />
         <div
           aria-hidden="true"
-          className="absolute bottom-[14%] right-[8%] h-[66%] w-[45%] rounded-full bg-amber-400/18 blur-[64px]"
+          className="pointer-events-none absolute bottom-[12%] right-[2%] h-[74%] w-[56%] rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(251, 191, 36, 0.2) 0%, rgba(245, 158, 11, 0.05) 45%, rgba(0, 0, 0, 0) 72%)',
+          }}
         />
 
-        <img
-          src={portraitImg}
-          alt="Krushna Bhadane portrait"
-          draggable={false}
-          className="relative h-[67vh] min-h-[450px] max-h-[590px] w-auto max-w-none object-contain object-bottom drop-shadow-[0_12px_45px_rgba(0,0,0,0.9)] sm:h-[68vh] sm:max-h-[640px] md:h-[75vh] md:max-h-[740px] lg:h-[82vh] lg:max-h-[820px]"
-        />
+        <picture>
+          <source srcSet={portraitAvif} type="image/avif" />
+          <img
+            src={portraitWebp}
+            alt="Krushna Bhadane — Software Engineer and Full Stack Developer"
+            width={680}
+            height={941}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            draggable={false}
+            className="relative h-[67vh] min-h-[450px] max-h-[590px] w-auto max-w-none object-contain object-bottom sm:h-[68vh] sm:max-h-[640px] sm:drop-shadow-[0_12px_36px_rgba(0,0,0,0.85)] md:h-[75vh] md:max-h-[740px] lg:h-[82vh] lg:max-h-[820px]"
+          />
+        </picture>
 
         {/* Soft bottom vignette so torso blends seamlessly into the pure black page */}
         <div

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { AlertCircle, ArrowRight, Check, FileText, Loader2, Mail, MessageSquare, User } from 'lucide-react'
 import { CONTACT_EMAIL } from '../data/socialLinks'
 import { ContactConfigurationError, sendContactMessage } from '../services/contactService'
@@ -14,8 +14,7 @@ const INITIAL_VALUES = {
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-export default function ContactForm() {
-  const prefersReducedMotion = useReducedMotion()
+export default function ContactForm({ scrollStyle }) {
   const mountedAtRef = useRef(0)
 
   const [values, setValues] = useState(INITIAL_VALUES)
@@ -96,11 +95,8 @@ export default function ContactForm() {
 
   return (
     <motion.div
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className="glass-panel-bento relative overflow-hidden rounded-[26px] p-6 shadow-[0_24px_90px_rgba(0,0,0,0.88)] sm:rounded-[30px] sm:p-9 lg:p-10"
+      style={scrollStyle}
+      className="glass-panel-bento relative overflow-hidden rounded-[26px] p-6 shadow-[0_18px_64px_rgba(0,0,0,0.86)] sm:rounded-[30px] sm:p-9 lg:p-10"
     >
       {/* Subtle blue left & golden right glass reflections inside form panel */}
       <div
@@ -137,7 +133,7 @@ export default function ContactForm() {
               setStatus('idle')
               setFeedback('')
             }}
-            className="glass-pill-border mt-7 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium tracking-wider text-white uppercase transition-transform duration-300 hover:-translate-y-0.5"
+            className="glass-pill-border mt-7 inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 py-2.5 text-xs font-medium tracking-wider text-white uppercase transition-transform duration-300 hover:-translate-y-0.5"
           >
             <span>Send another message</span>
           </button>
@@ -180,7 +176,7 @@ export default function ContactForm() {
                 onChange={handleChange('name')}
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                className="w-full rounded-xl border border-white/[0.12] bg-black/45 py-3.5 pr-4 pl-11 text-sm text-white placeholder-zinc-400/80 backdrop-blur-md transition-all duration-300 focus:border-sky-400/60 focus:bg-black/60 focus:shadow-[0_0_20px_rgba(56,189,248,0.14)] focus:outline-none"
+                className="w-full rounded-xl border border-white/[0.12] bg-black/55 py-3.5 pr-4 pl-11 text-sm text-white placeholder-zinc-400/80 transition-colors duration-250 focus:border-sky-400/60 focus:bg-black/70 focus:shadow-[0_0_18px_rgba(56,189,248,0.14)] focus:outline-none"
               />
             </div>
             {errors.name && (
@@ -212,7 +208,7 @@ export default function ContactForm() {
                 onChange={handleChange('email')}
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                className="w-full rounded-xl border border-white/[0.12] bg-black/45 py-3.5 pr-4 pl-11 text-sm text-white placeholder-zinc-400/80 backdrop-blur-md transition-all duration-300 focus:border-sky-400/60 focus:bg-black/60 focus:shadow-[0_0_20px_rgba(56,189,248,0.14)] focus:outline-none"
+                className="w-full rounded-xl border border-white/[0.12] bg-black/55 py-3.5 pr-4 pl-11 text-sm text-white placeholder-zinc-400/80 transition-colors duration-250 focus:border-sky-400/60 focus:bg-black/70 focus:shadow-[0_0_18px_rgba(56,189,248,0.14)] focus:outline-none"
               />
             </div>
             {errors.email && (
@@ -240,7 +236,7 @@ export default function ContactForm() {
                 placeholder="Subject (Optional)"
                 value={values.subject}
                 onChange={handleChange('subject')}
-                className="w-full rounded-xl border border-white/[0.12] bg-black/45 py-3.5 pr-4 pl-11 text-sm text-white placeholder-zinc-400/80 backdrop-blur-md transition-all duration-300 focus:border-amber-300/55 focus:bg-black/60 focus:shadow-[0_0_20px_rgba(245,176,65,0.12)] focus:outline-none"
+                className="w-full rounded-xl border border-white/[0.12] bg-black/55 py-3.5 pr-4 pl-11 text-sm text-white placeholder-zinc-400/80 transition-colors duration-250 focus:border-amber-300/55 focus:bg-black/70 focus:shadow-[0_0_18px_rgba(245,176,65,0.12)] focus:outline-none"
               />
             </div>
           </div>
@@ -266,7 +262,7 @@ export default function ContactForm() {
                 onChange={handleChange('message')}
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                className="w-full resize-none rounded-xl border border-white/[0.12] bg-black/45 py-3.5 pr-4 pl-11 text-sm text-white placeholder-zinc-400/80 backdrop-blur-md transition-all duration-300 focus:border-amber-300/55 focus:bg-black/60 focus:shadow-[0_0_22px_rgba(245,176,65,0.14)] focus:outline-none"
+                className="w-full resize-none rounded-xl border border-white/[0.12] bg-black/55 py-3.5 pr-4 pl-11 text-sm text-white placeholder-zinc-400/80 transition-colors duration-250 focus:border-amber-300/55 focus:bg-black/70 focus:shadow-[0_0_20px_rgba(245,176,65,0.14)] focus:outline-none"
               />
             </div>
             {errors.message && (
@@ -306,7 +302,7 @@ export default function ContactForm() {
             <button
               type="submit"
               disabled={status === 'submitting'}
-              className="glass-pill-border group flex w-full items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-medium text-white shadow-[0_0_26px_rgba(56,189,248,0.16),0_0_26px_rgba(245,176,65,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_32px_rgba(56,189,248,0.28),0_0_32px_rgba(245,176,65,0.28)] disabled:cursor-not-allowed disabled:opacity-65 disabled:hover:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60"
+              className="glass-pill-border group flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-medium text-white shadow-[0_0_26px_rgba(56,189,248,0.16),0_0_26px_rgba(245,176,65,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_32px_rgba(56,189,248,0.28),0_0_32px_rgba(245,176,65,0.28)] disabled:cursor-not-allowed disabled:opacity-65 disabled:hover:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60"
             >
               {status === 'submitting' ? (
                 <>

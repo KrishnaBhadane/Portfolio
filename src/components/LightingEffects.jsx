@@ -13,12 +13,15 @@ const PARTICLES = [
   { id: 10, x: '59%', y: '80%', size: 1.5, opacity: 0.2, duration: 18, color: 'rgba(251,191,36,0.6)' },
 ]
 
-export default function LightingEffects() {
+export default function LightingEffects({ ready = true }) {
   const prefersReducedMotion = useReducedMotion()
 
   return (
-    <div
+    <motion.div
       aria-hidden="true"
+      initial={prefersReducedMotion ? false : { opacity: 0 }}
+      animate={ready || prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+      transition={{ duration: 0.65, delay: 0.78, ease: [0.22, 1, 0.36, 1] }}
       className="pointer-events-none absolute inset-0 overflow-hidden select-none"
     >
       {/* Left Electric Blue Atmospheric Glow */}
@@ -260,6 +263,6 @@ export default function LightingEffects() {
           />
         ))}
       </div>
-    </div>
+    </motion.div>
   )
 }

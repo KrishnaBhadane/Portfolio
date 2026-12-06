@@ -1,98 +1,33 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, X } from 'lucide-react'
-import campuswapHero from '../assets/projects/campuswap-hero.png'
-import kreepycodeHero from '../assets/projects/kreepycode-hero.png'
-import polarisHero from '../assets/projects/polaris-hero.png'
+import { PROJECTS } from '../data/projects'
+import { useSectionScrollFade } from '../hooks/useScrollFade'
 import CollapsingCards from './ui/cue-collapsing-cards-accordion'
-
-const PROJECTS = [
-  {
-    id: 'campuswap',
-    wordmark: 'Campuswap',
-    year: '2026',
-    role: 'Full-Stack Marketplace',
-    title: 'Campuswap',
-    subtitle: 'Campus-only student marketplace for verified college communities',
-    summary:
-      'Campus-only marketplace where verified students buy and sell essentials, notes, and electronics with Email OTP verification and WhatsApp handoff.',
-    highlights: [
-      'Multi-campus isolation with JWT HttpOnly cookies, Argon2 hashing, and 6-digit Email OTP verification',
-      'Private college ID upload moderation, automated seller report protection, and full admin dashboard',
-      'Image optimization pipeline built with Multer, Sharp, and Cloudinary plus one-tap WhatsApp contact',
-    ],
-    tags: ['Node.js', 'Express.js', 'MongoDB', 'JavaScript', 'Cloudinary', 'Argon2 / JWT'],
-    liveUrl: 'https://campuswap-pi.vercel.app/',
-    githubUrl: 'https://github.com/KrishnaBhadane/Campuswap',
-    image: campuswapHero,
-    accent: 'from-amber-400/20 via-transparent to-sky-400/15',
-    backdrop:
-      'radial-gradient(circle at 20% 25%, rgba(251, 191, 36, 0.22) 0%, rgba(15, 23, 42, 0.5) 45%, #05070b 100%)',
-    orbitPath: 'M -40 360 C 120 180, 380 260, 640 80',
-    orbitStroke: 'rgba(251, 191, 36, 0.48)',
-    flareX: 160,
-    flareY: 160,
-    flareColor: '#fbbf24',
-  },
-  {
-    id: 'kreepycode',
-    wordmark: 'Kreepycode',
-    year: '2026',
-    role: 'Freelance Studio & Frontend',
-    title: 'Kreepycode Studio',
-    subtitle: 'Expressive web design & development studio with playful micro-interactions',
-    summary:
-      'Independent web design and development studio site pairing bold kinetic typography with custom illustrations and fluid scroll motion.',
-    highlights: [
-      'Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, and Motion',
-      'Custom kinetic hero composition pairing expressive display type with fluid motion primitives',
-      'Frontend-first architecture engineered for snappy performance across desktop and mobile viewports',
-    ],
-    tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Motion'],
-    liveUrl: 'https://kreepycode.vercel.app/',
-    githubUrl: null,
-    image: kreepycodeHero,
-    accent: 'from-sky-400/20 via-transparent to-amber-300/15',
-    backdrop:
-      'radial-gradient(circle at 78% 28%, rgba(56, 189, 248, 0.2) 0%, rgba(20, 26, 22, 0.55) 45%, #050609 100%)',
-    orbitPath: 'M -20 120 C 180 280, 400 110, 640 340',
-    orbitStroke: 'rgba(125, 211, 252, 0.48)',
-    flareX: 430,
-    flareY: 140,
-    flareColor: '#38bdf8',
-  },
-  {
-    id: 'polaris',
-    wordmark: 'Polaris',
-    year: '2026',
-    role: 'SIH Full-Stack Platform',
-    title: 'POLARIS',
-    subtitle: "India's Polar Research Repository for Antarctica, Arctic & Himalaya",
-    summary:
-      "India's Polar Research Repository uniting Antarctica, Arctic & Himalaya expeditions, station data, and AI-assisted research discovery.",
-    highlights: [
-      'Full-stack React + TypeScript + Vite client backed by Express, MongoDB (Mongoose), and Cloudinary',
-      'Bilingual English / हिंदी experience with interactive polar station cards, expedition timelines, and search',
-      'Integrated Google Gemini AI (@google/genai) and Lucide/Recharts views for polar study exploration',
-    ],
-    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Express', 'MongoDB', 'Gemini AI'],
-    liveUrl: 'https://polaris-ten-dusky.vercel.app/',
-    githubUrl: 'https://github.com/KrishnaBhadane/Polaris',
-    image: polarisHero,
-    accent: 'from-sky-300/20 via-transparent to-amber-400/15',
-    backdrop:
-      'radial-gradient(circle at 30% 70%, rgba(56, 189, 248, 0.24) 0%, rgba(15, 23, 42, 0.45) 55%, #040507 100%)',
-    orbitPath: 'M 40 460 C 190 220, 390 220, 560 40',
-    orbitStroke: 'rgba(147, 197, 253, 0.44)',
-    flareX: 280,
-    flareY: 230,
-    flareColor: '#93c5fd',
-  },
-]
 
 export default function ProjectsSection() {
   const prefersReducedMotion = useReducedMotion()
   const [selectedProject, setSelectedProject] = useState(null)
+  const [shouldLoadImages, setShouldLoadImages] = useState(false)
+  const { ref: sectionRef, headingStyle, contentStyle } = useSectionScrollFade()
+
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el || shouldLoadImages) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoadImages(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '-1px 0px' }
+    )
+
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [sectionRef, shouldLoadImages])
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -104,9 +39,9 @@ export default function ProjectsSection() {
 
   return (
     <section
-      id="projects"
+      ref={sectionRef}
       aria-labelledby="projects-heading"
-      className="relative overflow-hidden bg-black py-20 sm:py-28 lg:py-32"
+      className="relative overflow-hidden bg-black py-5 sm:py-28 lg:py-32"
     >
       {/* Subtle Ambient Blue/Gold Lighting Behind Projects */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 select-none">
@@ -129,16 +64,10 @@ export default function ProjectsSection() {
       <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-10 md:pr-20 lg:px-14 lg:pr-20">
         <div
           aria-hidden="true"
-          className="mb-14 h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent sm:mb-18"
+          className="mb-4 h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent sm:mb-18"
         />
 
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative"
-        >
+        <motion.div style={headingStyle} className="relative">
           <svg
             aria-hidden="true"
             viewBox="0 0 420 220"
@@ -167,7 +96,7 @@ export default function ProjectsSection() {
             id="projects-heading"
             className="relative font-serif text-[46px] leading-[0.96] font-bold italic tracking-tight sm:text-[58px] lg:text-[66px]"
           >
-            <span className="text-chrome-editorial block">Curated</span>
+            <span className="text-chrome-editorial block">Curated</span>{' '}
             <span className="text-chrome-editorial block pl-2 sm:pl-4">Projects</span>
           </h2>
 
@@ -177,14 +106,12 @@ export default function ProjectsSection() {
           />
         </motion.div>
 
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-12"
-        >
-          <CollapsingCards items={PROJECTS} onViewItem={setSelectedProject} />
+        <motion.div style={contentStyle} className="mt-5 sm:mt-12">
+          <CollapsingCards
+            items={PROJECTS}
+            onViewItem={setSelectedProject}
+            shouldLoadImages={shouldLoadImages}
+          />
         </motion.div>
       </div>
 
@@ -246,9 +173,11 @@ export default function ProjectsSection() {
                     type="button"
                     onClick={() => setSelectedProject(null)}
                     aria-label="Close project details"
-                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-zinc-300 transition-colors hover:bg-white/10 hover:text-white sm:h-9 sm:w-9"
+                    className="-mr-2 -mt-2 inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-zinc-300 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60"
                   >
-                    <X className="h-4 w-4" />
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/10">
+                      <X className="h-4 w-4" aria-hidden="true" />
+                    </span>
                   </button>
                 </div>
 
@@ -279,7 +208,7 @@ export default function ProjectsSection() {
                         href={selectedProject.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="glass-pill-border inline-flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-xs font-medium tracking-wide whitespace-nowrap text-white shadow-[0_0_20px_rgba(56,189,248,0.14),0_0_20px_rgba(245,176,65,0.14)] transition-transform duration-300 hover:-translate-y-0.5 sm:flex-initial sm:px-5"
+                        className="glass-pill-border inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium tracking-wide whitespace-nowrap text-white shadow-[0_0_20px_rgba(56,189,248,0.14),0_0_20px_rgba(245,176,65,0.14)] transition-transform duration-300 hover:-translate-y-0.5 sm:flex-initial sm:px-5"
                       >
                         <span>Visit Site</span>
                         <ArrowUpRight className="h-3.5 w-3.5 text-amber-200" strokeWidth={2} />
@@ -290,7 +219,7 @@ export default function ProjectsSection() {
                         href={selectedProject.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2.5 text-xs font-medium tracking-wide whitespace-nowrap text-zinc-200 transition-colors hover:border-white/30 hover:bg-white/[0.1] hover:text-white sm:flex-initial sm:px-5"
+                        className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-5 py-2.5 text-xs font-medium tracking-wide whitespace-nowrap text-zinc-200 transition-colors hover:border-white/30 hover:bg-white/[0.1] hover:text-white sm:flex-initial sm:px-5"
                       >
                         <svg
                           viewBox="0 0 24 24"

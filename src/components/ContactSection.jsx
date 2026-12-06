@@ -1,16 +1,20 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { Mail, MessageCircle } from 'lucide-react'
 import { CONTACT_EMAIL, WHATSAPP_URL } from '../data/socialLinks'
+import { useSectionScrollFade } from '../hooks/useScrollFade'
 import ContactForm from './ContactForm'
 
 export default function ContactSection() {
-  const prefersReducedMotion = useReducedMotion()
+  const { ref: sectionRef, headingStyle, contentStyle } = useSectionScrollFade({
+    bottomAnchored: true,
+    offset: ['start 98%', 'start 46%'],
+  })
 
   return (
     <section
-      id="contact"
+      ref={sectionRef}
       aria-labelledby="contact-heading"
-      className="relative overflow-hidden bg-black py-16 sm:py-24 lg:py-32"
+      className="relative overflow-hidden bg-black py-5 sm:py-24 lg:py-32"
     >
       {/* Background Orbital Light Trails & Ambient Glows (behind content) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 select-none">
@@ -99,16 +103,13 @@ export default function ContactSection() {
       <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-10 md:pr-20 lg:px-14 lg:pr-24">
         <div
           aria-hidden="true"
-          className="mb-12 h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent sm:mb-20"
+          className="mb-4 h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent sm:mb-20"
         />
 
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14">
           {/* Editorial Heading & Short Invitation: centered on mobile, left-aligned on desktop */}
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            style={headingStyle}
             className="relative text-center lg:col-span-5 lg:text-left"
           >
             {/* Delicate orbital ellipse loop behind Contact Me heading */}
@@ -158,7 +159,7 @@ export default function ContactSection() {
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-medium text-zinc-200 transition-colors hover:border-sky-400/45 hover:bg-white/[0.08] hover:text-white"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-zinc-200 transition-colors hover:border-sky-400/45 hover:bg-white/[0.08] hover:text-white"
               >
                 <Mail className="h-3.5 w-3.5 text-sky-300" strokeWidth={1.8} />
                 <span>{CONTACT_EMAIL}</span>
@@ -167,7 +168,7 @@ export default function ContactSection() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-amber-300/25 bg-amber-400/[0.06] px-4 py-2 text-xs font-medium text-amber-100 transition-colors hover:border-amber-300/55 hover:bg-amber-400/[0.12] hover:text-white"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-amber-300/25 bg-amber-400/[0.06] px-4 py-2.5 text-xs font-medium text-amber-100 transition-colors hover:border-amber-300/55 hover:bg-amber-400/[0.12] hover:text-white"
               >
                 <MessageCircle className="h-3.5 w-3.5 text-amber-300" strokeWidth={1.8} />
                 <span>Message on WhatsApp</span>
@@ -177,7 +178,7 @@ export default function ContactSection() {
 
           {/* Translucent Glass Contact Form */}
           <div className="lg:col-span-7">
-            <ContactForm />
+            <ContactForm scrollStyle={contentStyle} />
           </div>
         </div>
       </div>
